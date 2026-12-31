@@ -7,9 +7,7 @@
 <meta name="description" content="Fellowship Team Series – kompetitive Star Wars Unlimited Teamturnier-Serie im 3v3-Format in Dresden.">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" type="image/png" href="bilder/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Oswald:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 /* ============ Tokens ============ */
 :root{
@@ -510,9 +508,16 @@ body.cursor-ship .cursor__dot{width:3px;height:3px;margin:-1.5px 0 0 -1.5px;opac
 /* Anmeldung pausiert: Knöpfe ohne Link und ausgegraut. Zum Aktivieren in index.html href wieder eintragen und "is-off" entfernen. */
 .btn.is-off,.btn.is-off:hover,.finale.is-jumped .btn.is-off{background:rgba(236,232,225,.06);color:rgba(236,232,225,.42);border:1px solid rgba(236,232,225,.16);box-shadow:none;cursor:not-allowed}
 .finale.is-jumped .btn.is-off::after{animation:none}
+/* YouTube erst nach Klick */
+.video__gate{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:44px 20px 16px;text-align:center;cursor:pointer;background:radial-gradient(circle at 50% 45%,#141a26,#07080b 72%)}
+.video__load{font:500 11px var(--cond);letter-spacing:.24em;text-transform:uppercase;color:var(--bg);background:var(--ink);border-radius:999px;padding:14px 22px}
+.video__load:hover{background:var(--accent)}
+.video__gate p{margin:0;max-width:44ch;font-size:12px;line-height:1.5;color:var(--ink-2)}
+.video__gate a{text-decoration:underline}
+.video.is-gated .video__sound,.video.is-gated .video__bar{display:none}
 
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 </head>
 <body>
 
@@ -754,7 +759,6 @@ body.cursor-ship .cursor__dot{width:3px;height:3px;margin:-1.5px 0 0 -1.5px;opac
     <div class="live__grid">
       <div class="video reveal" data-cursor-label="Ton an">
         <div class="video__frame"><div id="yt"></div></div>
-        <img class="video__poster" src="https://i.ytimg.com/vi/PAL4VwYA6dM/hqdefault.jpg" alt="" loading="lazy">
         <div class="video__shade"></div>
         <span class="video__tag"><i></i>Series II · Runde 5</span>
         <button class="video__sound" type="button" aria-pressed="false" data-cursor="hover">
@@ -909,11 +913,11 @@ body.cursor-ship .cursor__dot{width:3px;height:3px;margin:-1.5px 0 0 -1.5px;opac
 </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/ScrollSmoother.min.js"></script>
+<script src="lib/ScrollToPlugin.min.js"></script>
+<script src="lib/SplitText.min.js"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -1455,11 +1459,26 @@ body.cursor-ship .cursor__dot{width:3px;height:3px;margin:-1.5px 0 0 -1.5px;opac
     addEventListener('pointerdown', onActivation, true);
     addEventListener('keydown', onActivation, true);
 
-    ScrollTrigger.create({ trigger: box, start: 'top bottom+=900', once: true, onEnter: () => create() });
+    // Datenschutz: YouTube wird erst nach einem Klick geladen (Einwilligung)
+    let consented = false;
+    const gate = document.createElement('div');
+    gate.className = 'video__gate';
+    gate.innerHTML = '<button type="button" class="video__load" data-cursor="hover">▶ Video von YouTube laden</button><p>Erst nach dem Klick werden Daten an YouTube (Google) übertragen. <a href="datenschutz.html">Datenschutz</a></p>';
+    box.classList.add('is-gated');
+    box.dataset.cursorLabel = 'Video laden';
+    box.appendChild(gate);
+    gate.addEventListener('click', e => {
+      e.stopPropagation();
+      if (e.target.closest('a')) return;
+      consented = true; wantSound = true; inView = true;
+      box.classList.remove('is-gated'); gate.remove(); setSoundUI(false);
+      create().then(() => { if (inView) playNow(); });
+    });
     ScrollTrigger.create({
       trigger: box, start: 'top 72%', end: 'bottom 28%',
       onToggle: self => {
         inView = self.isActive;
+        if (!consented) return;
         if (inView) create().then(() => { if (inView) playNow(); });
         else if (ready && !failed) player.pauseVideo();
       },
@@ -1470,7 +1489,6 @@ body.cursor-ship .cursor__dot{width:3px;height:3px;margin:-1.5px 0 0 -1.5px;opac
       gsap.set(bar, { scaleX: clamp01((t - START) / (END - START)) });
       if (t >= END - 0.05) { player.pauseVideo(); finish(); }
     });
-    setSoundUI(false);
   }
 
   /* =========================================================
