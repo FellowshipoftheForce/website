@@ -4662,7 +4662,7 @@ const all = [
 ['11','Feb.','Draft: Legacy of Skywalker','Comic-Portal, 18 Uhr','Dresden','Anmelden',537827],
 ['Di','jede Woche','SWU-Treff in der ReckenEcke','Louisenstraße 70b, ab 16 Uhr','Dresden','Treffpunkt'],
 ['Do','jede Woche','SWU-Treff im Comic-Portal','Ferdinandstraße 12, ab 17 Uhr','Dresden','Treffpunkt']
-].map(([d,m,t,f,city,k,id]) => ({ d, m, t, f, city, k: k === 'City Clash' ? 'Anmelden' : k, h: id ? 'https://melee.gg/Tournament/View/' + id : { 'City Clash': 'https://melee.gg/Hub/Organization/7720', 'Für Neue': '#neu-hier', 'Treffpunkt': 'Mitmachen.dc.html' }[k] || '', n: k === 'In der Nähe' }));
+].map(([d,m,t,f,city,k,id]) => ({ d, m, t, f, city, k: k === 'City Clash' ? 'Anmelden' : k, h: id ? 'https://melee.gg/Tournament/View/' + id : { 'City Clash': 'https://melee.gg/Hub/Organization/7720', 'Für Neue': '#neu-hier', 'Treffpunkt': '#community' }[k] || '', n: k === 'In der Nähe' }));
 const cur = this.state.city;
 return {
 events: all.filter(e => cur === 'Alle' || e.city === cur),
@@ -5013,5 +5013,26 @@ document.addEventListener('click',function(e){
     if(over>0) scrollBy({top:Math.min(over,r.top-96),behavior:'smooth'}); },80);
 },true);
 </script>
+<script>
+/* "Treffpunkt" führt direkt zur Karte des passenden Ladens */
+document.addEventListener('click',function(e){
+  var a=e.target.closest('#app a[href="#community"]');
+  if(!a||a.textContent.trim()!=='Treffpunkt') return;
+  var laden='', n=a;
+  while((n=n.parentElement)&&n.id!=='app'){
+    var r=n.textContent.indexOf('ReckenEcke')>-1, c=n.textContent.indexOf('Comic-Portal')>-1;
+    if(r||c){ if(r!==c) laden=r?'ReckenEcke':'Comic-Portal'; break; }
+  }
+  setTimeout(function(){
+    var h=[].find.call(document.querySelectorAll('#app h3'),function(x){return x.textContent.trim()===laden;});
+    if(!h) return;
+    var k=h.closest('article')||h.parentElement;
+    k.style.outline='3px solid #6fb6ff'; k.style.outlineOffset='2px';
+    setTimeout(function(){ k.style.outline=''; },4000);
+    k.scrollIntoView({behavior:'smooth',block:'start'});
+  },900);
+},true);
+</script>
+<style>#app article:has(>h3){scroll-margin-top:96px}</style>
 </body>
 </html>
