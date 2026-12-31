@@ -31,6 +31,7 @@ const du=karte('a',' frei');du.href='#karte';h('span','lt',du,'Dein Platz');krei
 if(D.gesucht){$('gesucht').hidden=false;$('gname').textContent=D.gesucht}
 if(D.naechster)$('naechster').textContent=D.naechster;
 sel(namen.includes('Äußere Neustadt')?'Äußere Neustadt':namen[0]);
+if(D.beispiel)[$('karte').querySelector('h2'),$('deck').previousElementSibling].forEach(t=>{const p=document.createElement('p');p.textContent='Beispiel: So sieht es aus, wenn gespielt wird. Alle Spieler sind erfunden.';p.style.cssText='color:#f0c75e;font-weight:500';t.after(p)});
 const c=$('stars'),x=c.getContext('2d'),ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;let S=[];
 function mass(){c.width=c.offsetWidth;c.height=c.offsetHeight;S=Array.from({length:Math.round(c.width*c.height/6000)},()=>[Math.random()*c.width,Math.random()*c.height,Math.random()*1.4+.3,Math.random()*6])}
 function male(t){x.clearRect(0,0,c.width,c.height);for(const[a,b,r,o]of S){x.globalAlpha=.25+.35*(ruhig?1:Math.sin(t/900+o)*.5+.5);x.fillStyle='#cfe4ff';x.fillRect(a,b,r,r)}if(!ruhig)requestAnimationFrame(male)}
