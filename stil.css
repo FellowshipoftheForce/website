@@ -20,3 +20,6 @@
 .termin[data-d="Di"]{grid-template-areas:"h h h" "d t t" "d m a"}
 .termin[data-d="Di"]::before{content:"Jede Woche";grid-area:h;font:400 var(--fof-neben)/1.4 Inter,sans-serif;color:var(--fof-grau);margin:8px 0 16px}
 @media(min-width:720px){.termin{grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"d t a" "d m a"}.termin[data-d="Di"]{grid-template-areas:"h h h" "d t a" "d m a"}.termin__d b{font-size:32px}#app .termin h3{font-size:19px}}
+
+/* Kleine News-Kacheln der Startseite: am Handy Bild oben, Text darunter */
+@media(max-width:719px){#app .nk{flex-direction:column}#app .nk>div:first-child{flex:none!important;aspect-ratio:16/9}#app .nk>div:last-child{align-self:stretch!important}}
