@@ -1,0 +1,22 @@
+/* Fellowship of the Force: Stilregeln
+   1. Auf dem Handy ist nur der Auftakt zentriert, alles andere beginnt an derselben linken Kante.
+   2. Schriften: Cinzel für Überschriften und Datum, Inter für Text, Oswald nur für Knöpfe.
+   3. Größen: Eintragstitel 17px, Text 16px, Nebeninfo 14px, nichts unter 12px.
+   4. Abstände in Schritten von 8px.
+   5. Alles zum Antippen ist mindestens 44px hoch.
+   6. Ein Termin hat zwei Zeilen: was, dann wann und wo. Nichts doppelt.
+   7. Ein Hauptknopf je Abschnitt, keine Pfeile, keine Nummern über Überschriften.
+   8. Texte: SWU, Weekly Play, Reckenecke. Kurz halten. */
+:root{--fof-titel:17px;--fof-text:16px;--fof-neben:14px;--fof-grau:#a9a59d;--fof-blau:#6fb6ff;--fof-linie:#262a33}
+
+/* Terminzeile, auf Startseite und Terminseite gleich */
+.termin{display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"d t t" "d m a";column-gap:16px;align-items:center;padding:16px 0;border-bottom:1px dashed var(--fof-linie)}
+.termin__d{grid-area:d;align-self:start;display:flex;flex-direction:column;gap:4px}
+.termin__d b{font:400 28px/1 Cinzel,serif}
+.termin__d small{font:400 12px/1 Inter,sans-serif;color:var(--fof-grau)}
+#app .termin h3{grid-area:t;margin:0;font:600 var(--fof-titel)/1.35 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;text-wrap:balance}
+#app .termin p{grid-area:m;margin:0;font-size:var(--fof-neben);line-height:1.4;color:var(--fof-grau)}
+.termin a{grid-area:a;display:inline-flex;align-items:center;justify-content:flex-end;min-height:44px;margin:-8px 0;font-size:var(--fof-neben);color:var(--fof-blau)}
+.termin[data-d="Di"]{grid-template-areas:"h h h" "d t t" "d m a"}
+.termin[data-d="Di"]::before{content:"Jede Woche";grid-area:h;font:400 var(--fof-neben)/1.4 Inter,sans-serif;color:var(--fof-grau);margin:8px 0 16px}
+@media(min-width:720px){.termin{grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"d t a" "d m a"}.termin[data-d="Di"]{grid-template-areas:"h h h" "d t a" "d m a"}.termin__d b{font-size:32px}#app .termin h3{font-size:19px}}
