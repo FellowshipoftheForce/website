@@ -276,7 +276,7 @@ body .hero{padding-top:84px;padding-bottom:clamp(170px,22vw,430px)}.hero__logo{w
 <style>
 .sets{margin:0 0 20px}.sets div{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px solid #262a33;font-size:18px}.sets dt{font-weight:500}.sets dd{margin:0;color:#c9c5bd}
 .kp[hidden]{display:none}.kp .preise{border:1px solid #262a33;border-radius:12px;background:#0e1016;padding:clamp(20px,2.8vw,36px)}.kp h2{margin:0 0 6px;font-family:Cinzel,serif;font-weight:500;font-size:clamp(24px,3vw,38px);line-height:1.15}.kp .meta,.kp .q{margin:0;font-size:14px;color:#a9a59d}.kp .q{margin-top:16px}
-.kp .zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}#app .kp h3{margin:24px 0 8px;font:600 17px/1.35 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}.kp ul{list-style:none;margin:0;padding:0}.kp li{padding:14px 0;border-top:1px solid #262a33}.kp b{font-weight:500}.kp small{display:block;font-size:14px;color:#a9a59d}
+.kp .zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}#app .kp h3{margin:24px 0 8px;font:600 17px/1.35 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}.kp ul{list-style:none;margin:0;padding:0}.kp li{padding:14px 0;border-top:1px solid #262a33}.kp b{font-weight:500}.kp a.karte{display:block;min-height:44px;color:inherit;text-decoration:none}.kp a.karte b{color:#6fb6ff;text-decoration:underline;text-underline-offset:3px}.kp small{display:block;font-size:14px;color:#a9a59d}
 .kp .kopf{display:flex;justify-content:space-between;gap:12px;line-height:1.35;margin-bottom:8px}.kp .kopf>div{min-width:0;overflow-wrap:anywhere}.kp .kopf span{white-space:nowrap;font-weight:500}.kp span.auf{color:#7cc49a}.kp span.ab{color:#ff8a78}
 .kp .b{display:grid;grid-template-columns:48px minmax(0,1fr) 68px;align-items:center;gap:10px;font-size:14px;line-height:1.6}.kp .b em{font-style:normal;color:#a9a59d}.kp .b i{height:8px;border-radius:0 4px 4px 0;background:#5a6070;min-width:2px}.kp .b i.auf{background:#7cc49a}.kp .b i.ab{background:#e0523f}.kp .b span{text-align:right;font-variant-numeric:tabular-nums}.kp .alt{color:#a9a59d}
 @media(max-width:680px){.kp .zwei,.sets div{grid-template-columns:minmax(0,1fr)}}
@@ -5118,10 +5118,11 @@ body.start-oben .rail{opacity:0!important;visibility:hidden}
 (()=>{let daten;const app=document.getElementById('app'),neu=(t,c,p,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;p.appendChild(e);return e},euro=n=>n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 async function fuelle(){const k=document.getElementById('kartenpreise');if(!k||k.dataset.da)return;k.dataset.da=1;
 try{daten=daten||await fetch('kartenpreise.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});const alle=[...daten.gestiegen,...daten.gefallen],max=Math.max(...alle.flatMap(a=>[a.schnitt_7_tage,a.schnitt_30_tage]));
-for(const art of ['gestiegen','gefallen']){const ul=k.querySelector('[data-preise='+art+']'),f=art==='gestiegen'?'auf':'ab';ul.textContent='';for(const a of daten[art]){const li=neu('li','',ul),h=neu('div','kopf',li),n=neu('div','',h);neu('b','',n,a.karte);neu('small','',n,a.set);neu('span',f,h,(a.prozent>0?'+':'−')+Math.abs(a.prozent)+' %');
+for(const art of ['gestiegen','gefallen']){const ul=k.querySelector('[data-preise='+art+']'),f=art==='gestiegen'?'auf':'ab';ul.textContent='';for(const a of daten[art]){const li=neu('li','',ul),h=neu('div','kopf',li),n=neu(Number.isInteger(a.produkt_id)?'a':'div','karte',h);if(n.tagName==='A'){n.href='https://www.cardmarket.com/de/StarWarsUnlimited/Products?idProduct='+a.produkt_id;n.target='_blank';n.rel='noopener'}neu('b','',n,a.karte);neu('small','',n,a.set);neu('span',f,h,(a.prozent>0?'+':'−')+Math.abs(a.prozent)+' %');
 for(const [w,v,c,z] of [['Monat',a.schnitt_30_tage,'','b alt'],['Woche',a.schnitt_7_tage,f,'b']]){const b=neu('div',z,li);neu('em','',b,w);neu('i',c,b).style.width=v/max*100+'%';neu('span','',b,euro(v))}}}
-k.hidden=false;dispatchEvent(new Event('resize'))}catch(e){console.warn('Kartenpreise fehlen',e);delete k.dataset.da}}
-new MutationObserver(fuelle).observe(app,{childList:true,subtree:true});fuelle()})();
+k.hidden=false;window.ScrollTrigger&&ScrollTrigger.refresh();dispatchEvent(new Event('resize'))}catch(e){console.warn('Kartenpreise fehlen',e);delete k.dataset.da}}
+new MutationObserver(fuelle).observe(app,{childList:true,subtree:true});fuelle();
+if(window.ResizeObserver){let h=0,t;new ResizeObserver(()=>{if(app.offsetHeight===h)return;h=app.offsetHeight;clearTimeout(t);t=setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),200)}).observe(app)}})();
 </script>
 </body>
 </html>
