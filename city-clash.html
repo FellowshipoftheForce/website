@@ -164,4 +164,8 @@ new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v===seen)return;se
 show(0);
 })();
 </script>
+<style>
+/* Handy: kein Scrollbalken, die Leiste zeigt die Position */
+@media(max-width:719px){html,body{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0}}
+</style>
 </body></html>
