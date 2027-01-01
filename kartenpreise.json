@@ -1,0 +1,97 @@
+{
+ "stand": "2027-01-01",
+ "gestiegen": [
+  {
+   "karte": "Mon Mothma, Truth is an Abyss",
+   "set": "Icons 2027",
+   "produkt_id": 924123,
+   "schnitt_7_tage": 16.21,
+   "schnitt_30_tage": 9.82,
+   "trend": 17.08,
+   "prozent": 65
+  },
+  {
+   "karte": "L3-37, We're Programmed to Learn",
+   "set": "Homeworlds",
+   "produkt_id": 914478,
+   "schnitt_7_tage": 3.46,
+   "schnitt_30_tage": 2.48,
+   "trend": 3.63,
+   "prozent": 40
+  },
+  {
+   "karte": "Lawbringer, Shadow Over Lothal",
+   "set": "A Lawless Time",
+   "produkt_id": 875789,
+   "schnitt_7_tage": 8.05,
+   "schnitt_30_tage": 5.83,
+   "trend": 6.53,
+   "prozent": 38
+  },
+  {
+   "karte": "Sabine Wren, Liberator of Krownest",
+   "set": "Icons 2027",
+   "produkt_id": 924165,
+   "schnitt_7_tage": 10.08,
+   "schnitt_30_tage": 7.46,
+   "trend": 12.08,
+   "prozent": 35
+  },
+  {
+   "karte": "Darth Sion, Lord of Pain",
+   "set": "Secrets of Power",
+   "produkt_id": 853812,
+   "schnitt_7_tage": 3.69,
+   "schnitt_30_tage": 2.73,
+   "trend": 2.9,
+   "prozent": 35
+  }
+ ],
+ "gefallen": [
+  {
+   "karte": "Koska Reeves, Warrior of Mandalore",
+   "set": "Ashes of the Empire",
+   "produkt_id": 896058,
+   "schnitt_7_tage": 2.96,
+   "schnitt_30_tage": 5.62,
+   "trend": 0.36,
+   "prozent": -47
+  },
+  {
+   "karte": "Lando Calrissian, Check This Out",
+   "set": "Icons 2027",
+   "produkt_id": 924214,
+   "schnitt_7_tage": 1.86,
+   "schnitt_30_tage": 3.32,
+   "trend": 1.54,
+   "prozent": -44
+  },
+  {
+   "karte": "Grand Admiral Thrawn, Grand Schemer",
+   "set": "Secrets of Power",
+   "produkt_id": 854067,
+   "schnitt_7_tage": 2.46,
+   "schnitt_30_tage": 4,
+   "trend": 2.56,
+   "prozent": -38
+  },
+  {
+   "karte": "Anakin Skywalker, Champion of Mortis",
+   "set": "Legends of the Force",
+   "produkt_id": 830959,
+   "schnitt_7_tage": 5.53,
+   "schnitt_30_tage": 8.49,
+   "trend": 4.69,
+   "prozent": -35
+  },
+  {
+   "karte": "Yoda, My Ally is the Force",
+   "set": "Legends of the Force",
+   "produkt_id": 831097,
+   "schnitt_7_tage": 2.11,
+   "schnitt_30_tage": 3.21,
+   "trend": 2.23,
+   "prozent": -34
+  }
+ ]
+}
