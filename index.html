@@ -4632,6 +4632,7 @@ window.afterShow = id => {
   ScrollTrigger.refresh(); rebuildRail();
   if (first) {
     first = false;
+    if (start && !reduce) { FX.warp = 1; gsap.to(FX, { warp: 0, duration: 2, delay: .35, ease: 'power3.out' }); gsap.fromTo(flash, { opacity: .5 }, { opacity: 0, duration: .9, delay: .45, immediateRender: false }); }
     
     api?.fly();
   }

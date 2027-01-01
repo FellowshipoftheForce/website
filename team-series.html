@@ -935,9 +935,7 @@ body.cursor-ship .cursor__dot{width:3px;height:3px;margin:-1.5px 0 0 -1.5px;opac
   /* =========================================================
      Smooth Scroll + Navigation
      ========================================================= */
-  const smoother = reduce ? null : ScrollSmoother.create({
-    wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1.15, effects: true, smoothTouch: 0.1,
-  });
+  const smoother = null; // normales Scrollen wie auf allen anderen Seiten
   window.SITE = { smoother };
   const content = $('#smooth-content');
   const visScroll = () => (smoother ? -gsap.getProperty(content, 'y') : scrollY);
