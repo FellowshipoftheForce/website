@@ -435,6 +435,7 @@ body.cursor-label .cursor__label{opacity:1}
 .video__sound svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .video__sound svg path:first-child{fill:currentColor}
 .video__sound .wave{display:none}
+.video__sound svg{display:none!important}
 .video__sound[aria-pressed="true"]{background:rgba(7,8,11,.6);color:var(--ink);border:1px solid rgba(236,232,225,.2)}
 .video__sound[aria-pressed="true"] .wave{display:inline}
 .video__sound[aria-pressed="true"] .x{display:none}
@@ -568,7 +569,7 @@ body.cursor-ship .cursor__dot{width:3px;height:3px;margin:-1.5px 0 0 -1.5px;opac
     <img class="nav__logo" src="bilder/logo-nav.png" alt="Zur Hauptseite der Fellowship of the Force">
   </a>
   <nav class="nav__links" aria-label="Hauptnavigation">
-    <a href="index.html#start" data-cursor="hover">← Community</a>
+    <a href="index.html#start" data-cursor="hover">Community</a>
     <a href="#turnier" data-cursor="hover">Turnier</a>
     <a href="#pairing" data-cursor="hover">Pairing</a>
     <a href="#live" data-cursor="hover">Live</a>
@@ -583,7 +584,7 @@ body.cursor-ship .cursor__dot{width:3px;height:3px;margin:-1.5px 0 0 -1.5px;opac
 </header>
 
 <div class="mobile-menu" aria-hidden="true">
-  <a href="index.html#start">← Community</a><a href="#turnier">Turnier</a><a href="#pairing">Pairing</a><a href="#live">Live</a><a href="#regeln">Regeln</a><a href="#kalender">Kalender</a><a href="#faq">FAQ</a><a href="#kontakt">Kontakt</a>
+  <a href="index.html#start">Community</a><a href="#turnier">Turnier</a><a href="#pairing">Pairing</a><a href="#live">Live</a><a href="#regeln">Regeln</a><a href="#kalender">Kalender</a><a href="#faq">FAQ</a><a href="#kontakt">Kontakt</a>
 </div>
 
 <div id="smooth-wrapper">
@@ -600,7 +601,7 @@ body.cursor-ship .cursor__dot{width:3px;height:3px;margin:-1.5px 0 0 -1.5px;opac
       <p class="hero__sub" data-intro>Competitive Premier · Best-of-Three · Swiss + Top Cut</p>
       <div class="hero__actions" data-intro>
         <a class="btn btn--solid is-off" role="link" aria-disabled="true">Jetzt anmelden</a>
-        <a class="btn btn--text" href="#turnier" data-cursor="hover">Details ↓</a>
+        <a class="btn btn--text" href="#turnier" data-cursor="hover">Details</a>
       </div>
     </div>
     <aside class="hero__card" data-intro>
@@ -775,7 +776,7 @@ body.cursor-ship .cursor__dot{width:3px;height:3px;margin:-1.5px 0 0 -1.5px;opac
           <div><dt>Phase</dt><dd>Swiss · Runde 5</dd></div>
           <div><dt>Stream</dt><dd>Cedi Unlimited</dd></div>
         </dl>
-        <a class="btn btn--text" href="https://www.youtube.com/watch?v=PAL4VwYA6dM&amp;t=21527s" target="_blank" rel="noopener" data-cursor="hover">Ganzen Stream ansehen ↗</a>
+        <a class="btn btn--text" href="https://www.youtube.com/watch?v=PAL4VwYA6dM&amp;t=21527s" target="_blank" rel="noopener" data-cursor="hover">Ganzen Stream ansehen</a>
       </aside>
     </div>
   </section>
@@ -881,7 +882,7 @@ body.cursor-ship .cursor__dot{width:3px;height:3px;margin:-1.5px 0 0 -1.5px;opac
         <span class="eyebrow reveal">09 — Kontakt</span>
         <h2 class="h2 split">Schreib uns</h2>
         <address class="reveal">Kultur-/Nachbarschaftszentrum<br>Schandauer Straße 64<br>01277 Dresden</address>
-        <a class="btn btn--text reveal" href="https://www.youtube.com/@cedi_unlimited" target="_blank" rel="noopener" data-cursor="hover">YouTube ↗</a>
+        <a class="btn btn--text reveal" href="https://www.youtube.com/@cedi_unlimited" target="_blank" rel="noopener" data-cursor="hover">YouTube</a>
       </div>
       <div class="form reveal">
         <p class="lead">Fragen zum Turnier oder Interesse an einer Partnerschaft? Schreib uns eine E-Mail.</p>
@@ -1464,7 +1465,7 @@ body.cursor-ship .cursor__dot{width:3px;height:3px;margin:-1.5px 0 0 -1.5px;opac
     let consented = false;
     const gate = document.createElement('div');
     gate.className = 'video__gate';
-    gate.innerHTML = '<button type="button" class="video__load" data-cursor="hover">▶ Video von YouTube laden</button><p>Erst nach dem Klick werden Daten an YouTube (Google) übertragen. <a href="datenschutz.html">Datenschutz</a></p>';
+    gate.innerHTML = '<button type="button" class="video__load" data-cursor="hover">Video von YouTube laden</button><p>Erst nach dem Klick werden Daten an YouTube (Google) übertragen. <a href="datenschutz.html">Datenschutz</a></p>';
     box.classList.add('is-gated');
     box.dataset.cursorLabel = 'Video laden';
     box.appendChild(gate);
