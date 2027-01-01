@@ -287,11 +287,12 @@ body .hero{padding-top:84px;padding-bottom:clamp(170px,22vw,430px)}.hero__logo{w
 .kp .preise{max-width:420px;padding:20px!important}.kp.offen .preise{max-width:none}
 #app .kp h2{font-size:24px!important;margin:0}.kp .meta{margin-top:4px}
 .kp .kk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;max-width:380px}
-.kp .kachel{border:1px solid #262a33;border-radius:10px;padding:12px}.kp .kachel strong{display:block;font:500 26px/1.3 Inter,system-ui,sans-serif}.kp .kachel .auf{color:#7cc49a}.kp .kachel .ab{color:#ff8a78}
+@media(max-width:360px){#kartenpreise.kp .preise{padding:14px!important}#kartenpreise.kp .kachel{padding:10px}#kartenpreise.kp .kachel .karte{font-size:14px}}
+.kp .kachel{min-width:0;border:1px solid #262a33;border-radius:10px;padding:12px}.kp .kachel strong{display:block;font:500 26px/1.3 Inter,system-ui,sans-serif}.kp .kachel .auf{color:#7cc49a}.kp .kachel .ab{color:#ff8a78}
 .kp .kachel .karte{display:flex;align-items:center;min-height:44px;line-height:1.3;font-weight:500;color:#ece8e1}.kp .kachel a.karte{color:#6fb6ff;text-decoration:underline;text-underline-offset:3px}
 .kp .mehr{min-height:44px;padding:0;border:0;background:none;color:#ece8e1;font:400 12px Oswald,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;margin-top:8px}
-.kp:not(.offen) .zwei{display:none}.kp.offen .kk{display:none}.kp .q{margin-top:4px}
-@media(max-width:899px){.kp .kachel.weitere{display:none}}
+.kp .zwei{display:none}.kp .q{margin-top:4px}
+@media(max-width:899px){.kp:not(.offen) .kachel.weitere{display:none}.kp.offen .kk{grid-template-rows:repeat(5,auto);grid-auto-flow:column}}
 @media(min-width:900px){.kp .preise,.kp.offen .preise{max-width:none}#kartenpreise.kp .kk,#kartenpreise.kp.offen .kk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:none}#app #kartenpreise.kp .mehr{display:none}#kartenpreise.kp .zwei{display:none}}
 </style>
 <style>
