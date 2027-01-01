@@ -23,3 +23,21 @@
 
 /* Kleine News-Kacheln der Startseite: am Handy Bild oben, Text darunter */
 @media(max-width:719px){#app .nk{flex-direction:column}#app .nk>div:first-child{flex:none!important;aspect-ratio:16/9}#app .nk>div:last-child{align-self:stretch!important}}
+
+/* Feste Reihe für alle Seiten: Seitentitel, Zwischenüberschrift, Kartenüberschrift, Text 18/16/14, zwei Knopfarten */
+#app h1,body.team h1,body.clash h1{font-size:clamp(31px,6vw,76px)!important;line-height:1.1!important}
+#app h2,body.team h2,body.clash h2{font-size:clamp(29px,5vw,64px)!important;line-height:1.15!important}
+#app h3,#app article h2,#app .preise h2,#app h2.zw,body.team h3,body.clash h3{font-family:Cinzel,serif!important;font-weight:500!important;font-size:clamp(22px,2.2vw,26px)!important;line-height:1.3!important;letter-spacing:.02em!important;text-transform:none!important}
+#app .termin h3{font-family:Inter,system-ui,sans-serif!important;font-weight:600!important;font-size:var(--fof-titel)!important;line-height:1.35!important;letter-spacing:0!important}
+@media(min-width:720px){#app .termin h3{font-size:19px!important}}
+body.team .lead,body.team p.lead{font-size:18px!important}
+body.team .rule p,body.team .note,body.team .muted,body.team .step p,body.team li p,body.clash p.ml{font-size:16px!important}
+body.clash p.eb,body.clash p.ml{font-size:14px!important}
+#app .typbox__satz{font-size:18px!important}
+/* Knöpfe */
+#app .bt,body.team .btn--solid,body.team .btn--text,.finale__cta.btn--xl,body.team .video__sound,body.team .video__replay{font-family:Oswald,sans-serif!important;font-size:12px!important;letter-spacing:.24em!important;text-transform:uppercase!important}
+#app .bt,body.team .btn--solid,.finale__cta.btn--xl{min-height:48px!important;height:48px!important}
+#app .mo,body.team .video__sound,body.team .video__replay{font-size:12px!important;min-height:44px!important}
+#app button[aria-pressed]:not(.fz):not(.pk):not(.zone){font-family:Oswald,sans-serif!important;font-size:12px!important;letter-spacing:.24em;text-transform:uppercase}
+#app button.zone{font-size:16px!important}
+.finale__title{font-size:clamp(29px,5vw,64px)!important}
