@@ -314,6 +314,10 @@ body .hero{padding-top:84px;padding-bottom:clamp(170px,22vw,430px)}.hero__logo{w
 @media(max-width:360px){.space .pl .lb{font-size:10.5px}}
 @media(max-width:719px){.space .km text{font-size:25px}.space .pl .lb{font-size:12px}}
 </style>
+<style>
+.kp .kachel .bild{display:block;width:100%;height:auto;margin:8px 0;border-radius:8px}
+@media(min-width:900px){.kp .kachel .bild{max-width:240px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="orn" viewBox="0 0 54 12">
@@ -5155,7 +5159,7 @@ try{daten=daten||await fetch('kartenpreise.json',{cache:'no-cache'}).then(r=>{if
 for(const art of ['gestiegen','gefallen']){const ul=k.querySelector('[data-preise='+art+']'),f=art==='gestiegen'?'auf':'ab';ul.textContent='';for(const a of daten[art]){const li=neu('li','',ul),h=neu('div','kopf',li),n=neu(Number.isInteger(a.produkt_id)?'a':'div','karte',h);if(n.tagName==='A'){n.href='https://www.cardmarket.com/de/StarWarsUnlimited/Products?idProduct='+a.produkt_id;n.target='_blank';n.rel='noopener'}neu('b','',n,a.karte);neu('small','',n,a.set);neu('span',f,h,(a.prozent>0?'+':'−')+Math.abs(a.prozent)+' %');
 for(const [w,v,c,z] of [['Monat',a.schnitt_30_tage,'','b alt'],['Woche',a.schnitt_7_tage,f,'b']]){const b=neu('div',z,li);neu('em','',b,w);neu('i',c,b).style.width=v/max*100+'%';neu('span','',b,euro(v))}}}
 const kk=k.querySelector('[data-kacheln]'),mehr=k.querySelector('.mehr');kk.textContent='';
-for(const art of ['gestiegen','gefallen'])for(const [nr,a] of daten[art].entries()){const c=neu('div',nr?'kachel weitere':'kachel',kk);neu('small','',c,art==='gestiegen'?'Gestiegen':'Gefallen');neu('strong',art==='gestiegen'?'auf':'ab',c,(a.prozent>0?'+':'−')+Math.abs(a.prozent)+' %');
+for(const art of ['gestiegen','gefallen'])for(const [nr,a] of daten[art].entries()){const c=neu('div',nr?'kachel weitere':'kachel',kk);neu('small','',c,art==='gestiegen'?'Gestiegen':'Gefallen');if(Number.isInteger(a.produkt_id)){const b=neu('img','bild',c);b.alt=a.karte;b.width=420;b.height=586;b.loading='lazy';b.onerror=()=>b.remove();b.src='assets/karten/'+a.produkt_id+'.jpg'}neu('strong',art==='gestiegen'?'auf':'ab',c,(a.prozent>0?'+':'−')+Math.abs(a.prozent)+' %');
 const n=neu(Number.isInteger(a.produkt_id)?'a':'div','karte',c,a.karte.split(',')[0]);if(n.tagName==='A'){n.href='https://www.cardmarket.com/de/StarWarsUnlimited/Products?idProduct='+a.produkt_id;n.target='_blank';n.rel='noopener'}neu('small','',c,euro(a.schnitt_7_tage))}
 mehr.textContent='Alle '+alle.length+' zeigen';mehr.onclick=()=>{const auf=k.classList.toggle('offen');mehr.setAttribute('aria-expanded',auf);mehr.textContent=auf?'Weniger zeigen':'Alle '+alle.length+' zeigen'};
 k.hidden=false;window.ScrollTrigger&&ScrollTrigger.refresh();dispatchEvent(new Event('resize'))}catch(e){console.warn('Kartenpreise fehlen',e);delete k.dataset.da}}
