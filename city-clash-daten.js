@@ -24,5 +24,5 @@ window.CLASH = {
   },
   befestigt: ["Pieschen-Nord/Trachenberge"],   // z. B. ["Albertstadt"]
   gesucht: "Havoc",   // Spitzname, auf den das Kopfgeld steht
-  naechster: "Beispielansicht: Alle Spieler und Viertel sind erfunden. Der Termin folgt."
+  naechster: ""   // Termin des nächsten Clash, leer = nichts anzeigen
 };
